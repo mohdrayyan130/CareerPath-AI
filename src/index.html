@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+  <!-- ===== PDF =====-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+<head>
+  <!-- ===== Meta & Title ===== -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CareerPath AI</title>
+
+  <!-- ===== External Libraries ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+<!-- ===================== MAIN CONTENT ===================== -->
+<div id="main-content">
+
+  <!-- ===== Header with App Name + Hamburger Menu ===== -->
+  <header class="app-header">
+    <h2>CareerPath AI</h2>
+    <div class="menu-container">
+      <button class="menu-btn" id="menu-btn">☰</button>
+      <div class="menu-dropdown" id="menu-dropdown">
+        <a href="#" id="signin-btn">Sign In</a>
+        <a href="#" id="signup-btn">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+    <!-- ===== Main App Container ===== -->
+    <div class="container">
+
+      <!-- ===== Intro Section ===== -->
+      <header>
+        <h1>Career & Skill Advisor</h1>
+        <p class="lead">
+          Not sure where to start? We’ll help you explore your interests 
+          and build a career path made just for you.
+        </p>
+      </header>
+
+      <!-- ===================== MAIN CONTENT AREA ===================== -->
+      <main>
+
+        <!-- ===== User Profile Form ===== -->
+        <section class="card" id="form-card">
+          <h2>Tell me about yourself</h2>
+          <form id="profileForm">
+            
+            <!-- Name -->
+            <div class="row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="e.g - Mohd Rayyan" required />
+            </div>
+
+            <!-- Experience -->
+            <div class="row">
+              <label for="experience">Years of experience</label>
+              <select id="experience" name="experience">
+                <option value="0">Fresher / Student</option>
+                <option value="1">1 - 2 years</option>
+                <option value="3">3 - 5 years</option>
+                <option value="6">6+ years</option>
+              </select>
+            </div>
+
+            <!-- Interests -->
+            <div class="row">
+              <label>Interests (select up to 3)</label>
+              <div class="chips" id="interests">
+                <button type="button" class="chip">Web Development</button>
+                <button type="button" class="chip">Data Science</button>
+                <button type="button" class="chip">Machine Learning</button>
+                <button type="button" class="chip">DevOps</button>
+                <button type="button" class="chip">Product Management</button>
+                <button type="button" class="chip">UI/UX</button>
+                <button type="button" class="chip">Cloud</button>
+                <button type="button" class="chip">Mobile</button>
+              </div>
+            </div>
+
+            <!-- Goal -->
+            <div class="row">
+              <label for="goal">Main goal</label>
+              <select id="goal">
+                <option value="learn">Learn new skills</option>
+                <option value="switch">Switch career</option>
+                <option value="advance">Advance at work</option>
+                <option value="project">Build a product/portfolio</option>
+              </select>
+            </div>
+
+            <!-- Time commitment -->
+            <div class="row">
+              <label for="timePerWeek">Hours you can commit per week</label>
+              <input id="timePerWeek" type="number" min="1" max="168" value="6" />
+            </div>
+
+            <!-- Action buttons -->
+            <div class="actions">
+              <button type="submit" class="primary">Get my plan</button>
+              <button type="button" id="randomize">Surprise me</button>
+              <button type="button" id="loadSample">Load sample</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===== Result / Plan Section ===== -->
+        <section class="card" id="result-card" aria-live="polite">
+          <h2>Your personalized plan</h2>
+
+          <!-- Placeholder summary -->
+          <div id="summary" class="summary">
+            <p class="placeholder">
+              Fill out the form with your details and click <strong>Get my plan</strong> to see your personalized career roadmap.
+            </p>
+          </div>
+
+          <!-- AI-generated recommendations -->
+          <div id="recommendations" class="recommendations"></div>
+
+          <!-- Save / Download / Reset buttons -->
+          <div class="save-actions">
+            <button id="saveLocal" type="button">Save to browser</button>
+            <button id="downloadPDF" type="button">Download</button>
+            <button id="reset" type="button">Reset</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== AUTHENTICATION MODAL ===================== -->
+  <div id="auth-modal" class="auth-modal hidden">
+    <div class="auth-content">
+      <span class="close-btn" id="close-modal">&times;</span>
+      <h2 id="auth-title">Sign In</h2>
+      
+      <!-- Auth Form -->
+      <form id="auth-form">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required />
+        
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required />
+        
+        <button type="submit" class="primary" id="auth-submit">Continue</button>
+      </form>
+      
+      <!-- Toggle between Sign In & Sign Up -->
+      <p id="toggle-text">
+        Don't have an account? <a href="#" id="switch-to-signup">Sign Up</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="footer-container">
+
+      <!-- Brand info -->
+      <div class="footer-brand">
+        <h2>CareerPath AI</h2>
+        <p>
+          Your personalized career & skill growth companion. 
+          We help you discover the best career paths, learn the most relevant skills, 
+          and achieve your professional goals with AI-powered guidance. 
+          Designed for students, professionals, and lifelong learners, 
+          CareerPath AI makes career planning simple, practical, and tailored just for you.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <p>Email: support@careerpath.ai</p>
+        <p>📍 India</p>
+      </div>
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="footer-bottom">
+      <p class="left-text">© 2025 Career Planner. All rights reserved.</p>
+      <p class="right-text">Made with ❤️ by Mohd Rayyan</p>
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script src="app.js" defer></script>
+</body>
+</html>

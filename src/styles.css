@@ -1,0 +1,602 @@
+/* ============== Theme: White and Blue ============== */
+:root {
+    --bg: #fcfbfb;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --text: #1f2937;
+    --accent-1: #2563eb;
+    --accent-2: #1e40af;
+
+    --radius-lg: 12px;
+    --radius-md: 8px;
+    --gap: 18px;
+    --max-width: var(--max-width);
+
+    --transition-fast: 200ms ease;
+}
+
+/* =========================== Reset and Base =========================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--accent-1);
+    text-decoration: none;
+}
+
+/* ================================= Header ================================= */
+.app-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    background: #ffffff;
+    border: 0;
+    margin-bottom: 0px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    z-index: 999;
+}
+
+/* App Header h2 */
+.app-header h2 {
+    font-size: 1.4rem;  
+}
+
+/* Menu Button */
+.menu-btn {
+    font-size: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Dropdown */
+.menu-container {
+    position: relative;
+}
+
+.menu-dropdown {
+    display: none;
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    min-width: 160px;
+    z-index: 1000;
+}
+
+.menu-dropdown a {
+    display: block;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: #374151;
+    font-weight: 500;
+}
+
+.menu-dropdown a:hover {
+    background: #f3f4f6;
+    color: #2563eb;
+}
+
+/* =========================== Layout =========================== */
+
+.container {
+    max-width: var(--max-width);
+    margin: 24px auto;
+    padding: 0 18px;
+}
+
+header {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin: 0;
+    color: var(--accent-2);
+}
+
+.lead {
+    margin-top: 6px;
+    font-size: 1rem;
+    color: var(--muted);
+    padding: 0, 26px;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+}
+
+@media (max-width: 1700px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================== Card =========================== */
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    border: 1px solid #89899296;
+}
+
+/* =========================== Form Elements =========================== */
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.row label {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.row input,
+.row select,
+.row textarea {
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid #d1d5db;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.row input:focus,
+.row select:focus,
+.row textarea:focus {
+    border-color: var(--accent-1);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* =========================== Chips =========================== */
+.chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    border: 1px solid #d1d5db;
+    background: #f3f4f6;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.chip:hover {
+    background: #e5e7eb;
+    color: var(--text);
+}
+
+.chip.active {
+    background: var(--accent-1);
+    color: #fff;
+    border: none;
+}
+
+/* Remove mobile tap highlight */
+.chip {
+    -webkit-tap-highlight-color: transparent; /* For mobile Safari/Chrome */
+    outline: none; /* Prevent focus outline */
+}
+
+.chip:focus {
+    outline: none; /* Remove blue box on focus */
+}
+
+/* =========================== Buttons =========================== */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-start;
+}
+
+.actions button {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.1s ease;
+    flex: 1 1 auto;
+    min-width: 150px;
+}
+
+.actions .primary {
+    background-color: #4f46e5;
+    color: #ffffff;
+}
+
+.actions .primary:hover {
+    background-color: #4338ca;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.actions .primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.3);
+}
+
+.actions button:not(.primary) {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+.actions button:not(.primary):hover {
+    background-color: #d1d5db;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.actions button:not(.primary):active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Remove mobile tap highlight */
+.actions {
+    -webkit-tap-highlight-color: transparent; /* For mobile Safari/Chrome */
+    outline: none; /* Prevent focus outline */
+}
+
+.actions:focus {
+    outline: none; /* Remove blue box on focus */
+}
+
+@media (max-width: 600px) {
+    .actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .actions button {
+        width: 100%;
+    }
+}
+
+.save-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
+.save-actions button {
+    flex: 1 1 auto;
+    min-width: 150px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.save-actions button:hover {
+    background-color: #1e40af;
+}
+
+.save-actions button:active {
+    transform: scale(0.97);
+    background-color: #1e3a8a;
+}
+
+/* =========================== Result =========================== */
+#result-card {
+    min-height: 220px;
+}
+
+#result-card .placeholder {
+    color: var(--muted);
+}
+
+.recommendations {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* =========================== Recomendation Card Style =========================== */
+.rec {
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 1em; 
+}
+
+/* Headings inside recommendation cards */
+.rec h2,
+.rec h3,
+.rec h4 {
+    margin-top: 1.2em;    
+    margin-bottom: 0.5em; 
+    color: var(--accent-2);
+    line-height: 1.3;
+}
+
+/* Specific adjustment for h3 (overrides generic above if needed) */
+.rec h3 {
+    margin: 0 0 8px;  
+    color: var(--accent-2);
+}
+
+/* Paragraphs, lists, tables inside recommendation cards */
+.rec p,
+.rec ul,
+.rec ol,
+.rec table {
+    margin-top: 0.5em;   
+    margin-bottom: 1em;  
+}
+
+/* Lists inside recommendation cards */
+.rec ul,
+.rec ol {
+    margin-left: 18px;   
+}
+
+/* Table inside recommendation cards */
+.rec table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 1em; 
+}
+
+.rec table th,
+.rec table td {
+    border: 1px solid #d1d5db;
+    padding: 8px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.rec table th {
+    background: #f3f4f6;
+    font-weight: 600;
+}
+
+/* Emphasis inside recommendation cards */
+.rec strong {
+    color: var(--accent-1);
+}
+
+/* =========================== Modal - Auth =========================== */
+
+.auth-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.auth-content {
+    background: #ffffff;
+    padding: 40px 32px;
+    border-radius: 12px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    position: relative;
+    font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+.auth-content h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    color: #222;
+    text-align: center;
+}
+
+#auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#auth-form label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #444;
+}
+
+#auth-form input {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+#auth-form input:focus {
+    border-color: #0077ff;
+    box-shadow: 0 0 6px rgba(0, 119, 255, 0.25);
+}
+
+#auth-form button.primary {
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #0077ff;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#auth-form button.primary:hover {
+    background: #005ecc;
+}
+
+#toggle-text {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    text-align: center;
+    color: #555;
+}
+
+#toggle-text a {
+    color: #0077ff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#toggle-text a:hover {
+    text-decoration: underline;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+    color: #000;
+}
+
+/* =========================== Footer =========================== */
+
+footer {
+    background: #15213f;
+    color: #fff;
+    margin-top: 30px;
+    padding: 20px 10px 10px;
+}
+
+.footer-container {
+    margin-left: 26px;
+    margin-right: 26px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.footer-brand h2 {
+    margin-top: 0;
+}
+
+.footer-container h2,
+.footer-container h3 {
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.footer-container p {
+    margin: 6px 0;
+    font-size: 0.9rem;
+    color: #e5e7eb;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #e5e7eb;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.9rem;
+    color: #e5e7eb;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+
+@media (max-width: 600px) {
+    .footer-bottom {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 00px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
