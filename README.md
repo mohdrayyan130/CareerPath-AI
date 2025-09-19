@@ -15,7 +15,7 @@ Even if you don’t select an interest, it still works — the AI just wonders w
 
 ## 🎥 Video Demo  
 
-[![Watch Demo](https://img.shields.io/badge/Video%20Demo-Click%20Here-brightgreen?style=for-the-badge&logo=youtube)](here)  
+[![Watch Demo](https://img.shields.io/badge/Video%20Demo-Click%20Here-brightgreen?style=for-the-badge&logo=youtube)](https://youtu.be/2e3WPBTwlOc?si=pKmvAETOBx3HCze2)
 
 ---
 
